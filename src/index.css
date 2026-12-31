@@ -393,3 +393,7 @@ img:hover {
     transition-duration: 0.01ms !important;
   }
 }
+/* Que los títulos de sección no queden tapados por la barra superior fija */
+section, header {
+  scroll-margin-top: 80px;
+}

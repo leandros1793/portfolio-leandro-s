@@ -12,7 +12,9 @@ const Header = () => {
         <h5 className="welcome-tag">{t("Hola, soy", "Hi, I'm")}</h5>
         <h1 className="main-name">Leandro Santiago</h1>
         <h2 className="role-typing">
-          <span>Full Stack Developer · Shopify & Web Apps</span>
+          <span>Full Stack Developer</span>
+          <span className="role-sep">·</span>
+          <span>Shopify & Web Apps</span>
         </h2>
         <p className="header__tagline">
           {t(
