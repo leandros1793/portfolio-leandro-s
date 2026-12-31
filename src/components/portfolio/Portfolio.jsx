@@ -41,7 +41,6 @@ const data = [
     subtitulo_en: "From a golf academy website to a multi-tenant SaaS with subscriptions",
     tecnologias: "Supabase / RLS / Mercado Pago / Web App",
     category: "backend",
-    demo: "https://hoyoenuno.golf/",
   },
   {
     id: 14,
@@ -71,6 +70,7 @@ const data = [
     subtitulo_en: "Game top-up store with admin panel, Google login and a points & rewards system",
     tecnologias: "Next.js / Supabase / Vercel",
     category: "backend",
+    isPrivate: true,
   },
   {
     id: 6,
@@ -80,7 +80,6 @@ const data = [
     subtitulo_en: "Website for a pastry shop in Spain: full design and development",
     tecnologias: "React / Diseño UI",
     category: "ecommerce",
-    demo: "https://almaobrador.art/",
   },
   {
     id: 1,
@@ -229,7 +228,7 @@ const Portfolio = () => {
       </div>
 
       <div className="container portfolio__container">
-        {filteredData.map(({ id, image, titulo, subtitulo, subtitulo_en, tecnologias, github, demo, category, caseStudy }) => {
+        {filteredData.map(({ id, image, titulo, subtitulo, subtitulo_en, tecnologias, github, demo, category, caseStudy, isPrivate }) => {
           return (
             <article key={id} className="portfolio__item">
               <div className="portfolio__item-image">
@@ -270,9 +269,9 @@ const Portfolio = () => {
                   <a href={demo} className="btn btn-primary" target="_blank" rel="noreferrer">
                     {category === "interactive" ? t("Ver demo", "View demo") : t("Visitar web", "Visit website")}
                   </a>
-                ) : (
+                ) : isPrivate ? (
                   <span className="btn" style={{ opacity: 0.7, cursor: "default" }}>{t("Proyecto privado", "Private project")}</span>
-                )}
+                ) : null}
               </div>
             </article>
           );
