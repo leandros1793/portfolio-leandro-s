@@ -2,7 +2,9 @@
 // Usa la API gratuita de Google Gemini. La clave vive SOLO en Vercel (GEMINI_API_KEY),
 // nunca llega al navegador.
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+// Se prueban en orden: si uno está saturado (503) o con límite (429), pasa al siguiente.
+const MODELS = (process.env.GEMINI_MODELS || 'gemini-flash-latest,gemini-flash-lite-latest')
+  .split(',').map((m) => m.trim()).filter(Boolean);
 const MAX_MESSAGES = 12;      // historial máximo que se envía
 const MAX_CHARS = 800;        // largo máximo por mensaje del visitante
 const RATE_LIMIT = 20;        // mensajes por visitante por hora (best effort)
@@ -74,27 +76,31 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'Bad request' });
   }
 
+  const payload = JSON.stringify({
+    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+    contents,
+    generationConfig: { maxOutputTokens: 400, temperature: 0.6 },
+  });
+
   try {
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents,
-          generationConfig: { maxOutputTokens: 400, temperature: 0.6 },
-        }),
+    for (const model of MODELS) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const r = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+          { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: payload }
+        );
+        if (r.ok) {
+          const data = await r.json();
+          const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim();
+          if (text) return res.status(200).json({ reply: text });
+          break; // respuesta vacía: probar siguiente modelo
+        }
+        console.error('Gemini error', model, r.status, (await r.text()).slice(0, 300));
+        if (r.status !== 503 && r.status !== 429 && r.status !== 500) break;
+        if (attempt === 0) await new Promise((ok) => setTimeout(ok, 700));
       }
-    );
-    if (!r.ok) {
-      console.error('Gemini error', r.status, await r.text());
-      return res.status(200).json({ fallback: true });
     }
-    const data = await r.json();
-    const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim();
-    if (!text) return res.status(200).json({ fallback: true });
-    return res.status(200).json({ reply: text });
+    return res.status(200).json({ fallback: true });
   } catch (e) {
     console.error('Chat error', e);
     return res.status(200).json({ fallback: true });
