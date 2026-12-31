@@ -6,16 +6,12 @@ import {BiUser} from 'react-icons/bi'
 import {BiBook} from 'react-icons/bi'
 import {RiServiceLine} from 'react-icons/ri'
 import {BiMessageDetail} from 'react-icons/bi'
-import {RiRobot2Line} from 'react-icons/ri' // Ícono de robot/IA
+import {BiBriefcase} from 'react-icons/bi'
 
-const Nav = ({ onAIToggle, isChatbotOpen }) => { // Recibe función y estado del chatbot
+const Nav = () => {
   const [activeNav, setActiveNav] = useState('#')
   const location = useLocation();
   const isHome = location.pathname === '/';
-  
-  const handleAIClick = () => {
-    onAIToggle(); // Llama función para abrir/cerrar chatbot
-  }
    
   return (
   <nav className="floating-nav">
@@ -55,20 +51,18 @@ const Nav = ({ onAIToggle, isChatbotOpen }) => { // Recibe función y estado del
       <RiServiceLine/>
     </a>
     <a 
+      href={isHome ? '#portfolio' : '/#portfolio'} 
+      onClick={() => setActiveNav('#portfolio')} 
+      className={activeNav === '#portfolio' ? 'active' : ''}
+    >
+      <BiBriefcase/>
+    </a>
+    <a 
       href={isHome ? '#contact' : '/#contact'} 
       onClick={() => setActiveNav('#contact')} 
       className={activeNav === '#contact' ? 'active' : ''}
     >
       <BiMessageDetail/>
-    </a>
-    {/* Nuevo botón de IA - usando mismo estilo que los enlaces */}
-    <a 
-      href="#" 
-      onClick={(e) => { e.preventDefault(); handleAIClick(); }} 
-      title="Asistente IA" 
-      className={`ai-toggle ${isChatbotOpen ? 'chat-active' : ''}`}
-    >
-      <RiRobot2Line/>
     </a>
   </nav>
   )

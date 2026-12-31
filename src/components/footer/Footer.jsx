@@ -1,7 +1,6 @@
 import React from 'react'
 import './footer.css'
-import { FaFacebook, FaInstagram, FaLinkedin, FaGithub } from 'react-icons/fa'
-import PixarCharacter from './PixarCharacter'
+import { FaInstagram, FaLinkedin, FaGithub } from 'react-icons/fa'
 import { useLang } from '../../i18n/LanguageContext';
 
 const Footer = () => {
@@ -25,10 +24,6 @@ const Footer = () => {
       </ul>
 
       <div className='footer__socials'>
-        {/* IMPORTANTE: target="_blank" para que no cierren tu web al ver tu insta */}
-        <a href="https://www.facebook.com/leandro.s.cba?locale=es_LA" target="_blank" rel="noreferrer">
-          <FaFacebook/>
-        </a>
         <a href="https://www.instagram.com/leandro.s.cba/" target="_blank" rel="noreferrer">
           <FaInstagram/>
         </a>
@@ -43,9 +38,6 @@ const Footer = () => {
       <div className='footer__copyright'>
         <small>&copy; {new Date().getFullYear()} Leandro Santiago. {t("Todos los derechos reservados.", "All rights reserved.")}</small>
       </div>
-
-      {/* Personaje animado estilo Pixar caminando por el footer */}
-      <PixarCharacter />
     </footer>
   )
 }

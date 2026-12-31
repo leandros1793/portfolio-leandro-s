@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import "./contact.css";
 import { MdOutlineEmail } from "react-icons/md";
-import { BsMessenger } from 'react-icons/bs';
+import { BsLinkedin } from 'react-icons/bs';
 import { RiWhatsappLine } from 'react-icons/ri';
 import emailjs from 'emailjs-com';
 import { useLang } from '../../i18n/LanguageContext';
@@ -62,11 +62,11 @@ const Contact = () => {
           </article>
 
           <article className="contact__option">
-            <BsMessenger className="contact_option-icon" />
-            <h4>Messenger</h4>
-            <h5>leandro.s.cba</h5>
-            <a href="https://m.me/leandro.s.cba" target="_blank" rel="noreferrer">
-              {t("Chat en Facebook", "Chat on Facebook")}
+            <BsLinkedin className="contact__option-icon" />
+            <h4>LinkedIn</h4>
+            <h5>leandro-santiago-dev</h5>
+            <a href="https://www.linkedin.com/in/leandro-santiago-dev/" target="_blank" rel="noreferrer">
+              {t("Ver perfil", "View profile")}
             </a>
           </article>
         </div>

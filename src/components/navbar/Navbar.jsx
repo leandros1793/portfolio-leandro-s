@@ -64,36 +64,6 @@ const Navbar = () => {
           >
             {t("Inicio", "Home")}
           </NavLink>
-          
-          <NavLink 
-            to="/ecommerce" 
-            onClick={closeMobileMenu}
-            className={({ isActive }) => 
-              isActive ? "nav-item active-link" : "nav-item"
-            }
-          >
-            E-commerce Demo
-          </NavLink>
-
-          <NavLink 
-            to="/auditor" 
-            onClick={closeMobileMenu}
-            className={({ isActive }) => 
-              isActive ? "nav-item active-link" : "nav-item"
-            }
-          >
-            {t("Auditor Shopify", "Shopify Auditor")}
-          </NavLink>
-          
-          <NavLink 
-            to="/blog" 
-            onClick={closeMobileMenu}
-            className={({ isActive }) => 
-              isActive ? "nav-item active-link" : "nav-item"
-            }
-          >
-            {t("Blog Técnico", "Tech Blog")}
-          </NavLink>
 
           <button
             type="button"
