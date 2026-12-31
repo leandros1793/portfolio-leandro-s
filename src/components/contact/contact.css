@@ -72,14 +72,14 @@
 }
 
 /* Formulario */
-form {
+#contact form {
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
   animation: slideInRight 0.6s ease-out forwards;
 }
 
-input, textarea {
+#contact input, #contact textarea {
   width: 100%;
   padding: 1.2rem;
   border-radius: 0.8rem;
@@ -92,19 +92,19 @@ input, textarea {
   transition: var(--transition-fast);
 }
 
-input:focus, textarea:focus {
+#contact input:focus, #contact textarea:focus {
   outline: none;
   border-color: var(--color-primary);
   background: rgba(0, 242, 254, 0.03);
   box-shadow: var(--shadow-glow);
 }
 
-input::placeholder, textarea::placeholder {
+#contact input::placeholder, #contact textarea::placeholder {
   color: var(--color-light);
   opacity: 0.6;
 }
 
-form .btn {
+#contact form .btn {
   width: max-content;
   font-weight: 500;
   transition: var(--transition-fast);

@@ -12,7 +12,7 @@
 }
 .auditor-subtitle { color: var(--color-light); max-width: 650px; margin: 0 auto; line-height: 1.6; }
 
-.auditor-form { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-bottom: 2rem; }
+.auditor-form { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-bottom: 2rem; }
 .auditor-input {
   flex: 1 1 320px;
   display: flex; align-items: center; gap: 0.6rem;
@@ -84,3 +84,5 @@
   .auditor-card { padding: 1.4rem; }
   .auditor-opps li { flex-direction: column; gap: 0.3rem; }
 }
+
+.auditor-input input::placeholder { color: var(--color-light); opacity: 0.6; }

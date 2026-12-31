@@ -46,7 +46,7 @@ const CaseRemates = () => {
           <FiArrowLeft /> {t('Volver a proyectos', 'Back to projects')}
         </a>
 
-        <header className="case-hero">
+        <div className="case-hero">
           <h5>{t('Caso de estudio', 'Case study')}</h5>
           <h1>Remates del Uruguay</h1>
           <p className="case-lead">
@@ -63,7 +63,7 @@ const CaseRemates = () => {
           <a className="btn case-visit" href="https://remates.rematesdeluruguay.com.uy/" target="_blank" rel="noreferrer">
             {t('Ver la plataforma', 'Visit the platform')} <FiExternalLink />
           </a>
-        </header>
+        </div>
 
         <img className="case-img case-img--main" src={IMG1} alt={t('Inicio de la plataforma de remates', 'Auction platform home page')} loading="lazy" />
 
