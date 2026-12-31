@@ -26,12 +26,14 @@ const Nav = () => {
       }} 
       className={activeNav === '#' ? 'active' : '' }
       title="Inicio"
+      aria-label="Inicio"
     >
       <BiHomeAlt/>
     </a>
     <a 
       href={isHome ? '#about' : '/#about'} 
       onClick={() => setActiveNav('#about')} 
+      aria-label="Sobre mí"
       className={activeNav === '#about' ? 'active' : ''}
     >
       <BiUser/>
@@ -39,6 +41,7 @@ const Nav = () => {
     <a 
       href={isHome ? '#experience' : '/#experience'} 
       onClick={() => setActiveNav('#experience')} 
+      aria-label="Stack técnico"
       className={activeNav === '#experience' ? 'active' : ''}
     >
       <BiBook/>
@@ -46,6 +49,7 @@ const Nav = () => {
     <a 
       href={isHome ? '#services' : '/#services'} 
       onClick={() => setActiveNav('#services')} 
+      aria-label="Servicios"
       className={activeNav === '#services' ? 'active' : ''}
     >
       <RiServiceLine/>
@@ -53,6 +57,7 @@ const Nav = () => {
     <a 
       href={isHome ? '#portfolio' : '/#portfolio'} 
       onClick={() => setActiveNav('#portfolio')} 
+      aria-label="Proyectos"
       className={activeNav === '#portfolio' ? 'active' : ''}
     >
       <BiBriefcase/>
@@ -60,6 +65,7 @@ const Nav = () => {
     <a 
       href={isHome ? '#contact' : '/#contact'} 
       onClick={() => setActiveNav('#contact')} 
+      aria-label="Contacto"
       className={activeNav === '#contact' ? 'active' : ''}
     >
       <BiMessageDetail/>
