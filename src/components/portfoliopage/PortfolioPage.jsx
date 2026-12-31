@@ -5,6 +5,7 @@ import Experience from '../experience/Experience';
 import Services from '../Services/Services';
 import Portfolio from '../portfolio/Portfolio';
 import Contact from '../contact/Contact';
+import Testimonials from '../testimonials/Testimonials';
 import Header from '../header/Header';
 
 const PortfolioPage = () => {
@@ -18,6 +19,7 @@ const PortfolioPage = () => {
       <Experience />
       <Services />
       <Portfolio />
+      <Testimonials />
       <Contact />
     </>
   );

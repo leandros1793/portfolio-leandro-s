@@ -12,9 +12,9 @@ Para que el formulario de contacto funcione correctamente, necesitas crear un ar
 
 ```env
 # EmailJS Configuration
-REACT_APP_EMAILJS_SERVICE_ID=service_rz4xyk4
-REACT_APP_EMAILJS_TEMPLATE_ID=template_8yhee6i
-REACT_APP_APP_EMAILJS_PUBLIC_KEY=Dtjg3jQm3D1WA8VS_
+REACT_APP_EMAILJS_SERVICE_ID=tu_service_id
+REACT_APP_EMAILJS_TEMPLATE_ID=tu_template_id
+REACT_APP_EMAILJS_PUBLIC_KEY=tu_public_key
 ```
 
 3. **IMPORTANTE**: El archivo `.env` ya está en `.gitignore`, por lo que no se subirá al repositorio.

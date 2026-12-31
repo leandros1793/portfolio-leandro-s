@@ -1,6 +1,6 @@
 {
   "name": "portfolio-leandro-s",
-  "homepage": "http://portfolioleandros.com",
+  "homepage": "https://portfolio-leandro-s.vercel.app",
   "version": "0.1.0",
   "private": true,
   "dependencies": {

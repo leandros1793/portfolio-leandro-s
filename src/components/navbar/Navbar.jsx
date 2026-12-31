@@ -3,8 +3,10 @@ import { NavLink, useLocation } from 'react-router-dom';
 import './Navbar.css';
 import { RiCodeSSlashLine } from 'react-icons/ri';
 import { FiMenu, FiX } from 'react-icons/fi';
+import { useLang } from '../../i18n/LanguageContext';
 
 const Navbar = () => {
+  const { t, lang, setLang } = useLang();
   const location = useLocation();
   const isHome = location.pathname === '/';
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -60,7 +62,7 @@ const Navbar = () => {
               isActive ? "nav-item active-link" : "nav-item"
             }
           >
-            Inicio
+            {t("Inicio", "Home")}
           </NavLink>
           
           <NavLink 
@@ -80,7 +82,7 @@ const Navbar = () => {
               isActive ? "nav-item active-link" : "nav-item"
             }
           >
-            Auditor Shopify
+            {t("Auditor Shopify", "Shopify Auditor")}
           </NavLink>
           
           <NavLink 
@@ -90,18 +92,20 @@ const Navbar = () => {
               isActive ? "nav-item active-link" : "nav-item"
             }
           >
-            Blog Técnico
+            {t("Blog Técnico", "Tech Blog")}
           </NavLink>
-          
-          <NavLink 
-            to="/login" 
-            onClick={closeMobileMenu}
-            className={({ isActive }) => 
-              isActive ? "nav-item active-link login-btn" : "nav-item login-btn"
-            }
+
+          <button
+            type="button"
+            className="lang-toggle"
+            onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
+            aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
+            title={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
           >
-            Login
-          </NavLink>
+            <span className={lang === 'es' ? 'lang-active' : ''}>ES</span>
+            <span className="lang-sep">/</span>
+            <span className={lang === 'en' ? 'lang-active' : ''}>EN</span>
+          </button>
         </div>
       </div>
     </nav>

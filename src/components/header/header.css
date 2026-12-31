@@ -189,3 +189,10 @@ header {
     gap: 0.8rem;
   }
 }
+.header__tagline {
+  max-width: 620px;
+  margin: 1.2rem auto 0;
+  color: var(--color-light);
+  line-height: 1.7;
+  font-size: 1rem;
+}

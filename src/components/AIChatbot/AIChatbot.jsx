@@ -8,7 +8,7 @@ const AIChatbot = ({ onClose }) => {
     {
       id: 1,
       type: 'bot',
-      text: '¡Hola! Soy el asistente virtual de Leandro. ¿Te interesa saber sobre sus desarrollos en .NET, su experiencia en E-commerce o soluciones de servidores?',
+      text: '¡Hola! Soy el asistente virtual de Leandro. ¿Te interesa saber sobre sus tiendas Shopify, sus web apps a medida o sus automatizaciones con IA y WhatsApp?',
       timestamp: new Date()
     }
   ]);
@@ -34,9 +34,9 @@ const AIChatbot = ({ onClose }) => {
     },
 
     habilidades: {
-      core: ['React', '.NET Blazor', 'C#', 'Shopify Liquid', 'WordPress'],
+      core: ['Shopify Liquid', 'WooCommerce', 'React', 'Next.js', 'Node.js', 'Supabase'],
       infra: ['Gestión de VPS', 'Linux', 'MySQL', 'Optimización de Servidores'],
-      tools: ['Git', 'Cursor + AI', 'Figma']
+      tools: ['Git', 'n8n', 'WhatsApp Business API', 'Claude API', 'Figma']
     },
 
     proyectos: [
@@ -53,15 +53,22 @@ const AIChatbot = ({ onClose }) => {
         impacto: 'Se solucionó un crash recurrente en la base de datos que tiraba el sitio, estabilizando la facturación del cliente.'
       },
       {
-        nombre: 'Gestión Corporativa .NET',
-        descripcion: 'Desarrollo de módulos para sistema de gestión interno durante pasantías.',
-        tecnologias: ['.NET Blazor', 'C#', 'SQL Server'],
-        impacto: 'Software robusto para entorno empresarial.'
+        nombre: 'Remates del Uruguay',
+        descripcion: 'Plataforma de subastas en vivo con pujas en tiempo real, panel del rematador y transmisión por YouTube y Facebook.',
+        tecnologias: ['React', 'Node.js', 'Socket.io', 'Supabase'],
+        impacto: 'Remates en vivo funcionando en producción para un cliente de Uruguay.'
+      },
+      {
+        nombre: 'E Gaming Store',
+        descripcion: 'Tienda de recargas de juegos con panel de administración, login con Google y sistema de puntos.',
+        tecnologias: ['Next.js', 'Supabase', 'Vercel'],
+        impacto: 'Venta de recargas organizada en una web propia con panel para el dueño.'
       }
     ],
 
     servicios: [
-      'Desarrollo Full Stack (.NET / React)',
+      'Web apps a medida (React / Next.js / Node.js)',
+      'Automatizaciones con n8n, IA y WhatsApp',
       'Configuración y Personalización de Shopify/WordPress',
       'Diagnóstico y Solución de Errores en VPS',
       'Optimización de Performance Web'
@@ -77,11 +84,11 @@ const AIChatbot = ({ onClose }) => {
     }
 
     if (lower.includes('habilidad') || lower.includes('stack') || lower.includes('tecnolog') || lower.includes('sabes')) {
-      return `Leandro cuenta con un perfil sólido:\n\n💻 Desarrollo: ${leandroKnowledge.habilidades.core.join(', ')}\n🔧 Servidores/Infra: ${leandroKnowledge.habilidades.infra.join(', ')}\n\nPuede levantar un sistema .NET corporativo, hacer un theme de Shopify en Liquid o solucionar un crash de base de datos MySQL en producción.`;
+      return `Leandro cuenta con un perfil sólido:\n\n💻 Desarrollo: ${leandroKnowledge.habilidades.core.join(', ')}\n🔧 Servidores/Infra: ${leandroKnowledge.habilidades.infra.join(', ')}\n\nPuede armar una tienda Shopify a medida, desarrollar una web app con Next.js y Supabase o automatizar procesos con IA y WhatsApp.`;
     }
 
     if (lower.includes('precio') || lower.includes('costo') || lower.includes('cuanto') || lower.includes('dolar') || lower.includes('cobras')) {
-      return `Cada solución técnica es distinta. No es lo mismo configurar un Shopify que desarrollar una App empresarial en .NET Blazor.\n\nTe recomiendo ver la sección "E-commerce Demo" de esta web para ver precios de referencia o agendar una breve llamada para ver qué necesitas. ¿Te paso su correo?`;
+      return `Cada solución técnica es distinta. No es lo mismo configurar un Shopify que desarrollar una web app a medida.\n\nTe recomiendo ver la sección "E-commerce Demo" de esta web para ver precios de referencia o agendar una breve llamada para ver qué necesitas. ¿Te paso su correo?`;
     }
 
     if (lower.includes('contacto') || lower.includes('mail') || lower.includes('llamar') || lower.includes('si') || lower.includes('agendar') || lower.includes('escribir')) {
@@ -92,7 +99,7 @@ const AIChatbot = ({ onClose }) => {
       return `¡Esa es una de sus fortalezas! Leandro tiene experiencia diagnosticando errores críticos en VPS y bases de datos MySQL, optimizando el rendimiento mediante logs de sistema. Si tu sitio se cae frecuentemente, él puede resolverlo.`;
     }
 
-    return 'Entiendo perfectamente. Puedo contarte sobre la experiencia de Leandro en .NET, sus desarrollos en Shopify Liquid o cómo repara servidores Linux caídos. ¿Qué tema te interesa más?';
+    return 'Entiendo perfectamente. Puedo contarte sobre sus tiendas Shopify, sus web apps a medida o sus automatizaciones con IA. ¿Qué tema te interesa más?';
   };
 
   const processResponse = (userText) => {

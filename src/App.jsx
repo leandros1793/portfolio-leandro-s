@@ -7,17 +7,18 @@ import PortfolioPage from './components/portfoliopage/PortfolioPage';
 import Ecommerce from './components/ecommerce/Ecommerce';
 import Blog from './components/blogs/Blog';
 import Footer from './components/footer/Footer';
-import Login from './components/Login/Login';
 import Auditor from './components/auditor/Auditor';
 
 // Importamos el Chat y el Icono del robot
 import AIChatbot from './components/AIChatbot/AIChatbot'; 
 import { RiRobot2Line } from 'react-icons/ri'; 
+import { LanguageProvider } from './i18n/LanguageContext';
 
 const App = () => {
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
 
   return (
+    <LanguageProvider>
     <Router>
       <Navbar />
       {/* Si quieres que el Nav también pueda abrir el chat, déjalo así.
@@ -33,7 +34,6 @@ const App = () => {
         <Route path="/ecommerce" element={<Ecommerce />} />
         <Route path="/auditor" element={<Auditor />} />
         <Route path="/blog" element={<Blog />} />
-        <Route path="/login" element={<Login />} />
       </Routes>
       
       <Footer />
@@ -73,6 +73,7 @@ const App = () => {
         <AIChatbot onClose={() => setIsChatbotOpen(false)} />
       )}
     </Router>
+    </LanguageProvider>
   );
 };
 

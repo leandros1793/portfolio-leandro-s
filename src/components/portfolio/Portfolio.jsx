@@ -16,167 +16,177 @@ import IMG12 from "../../assets/aileadbot.png";
 import IMG13 from "../../assets/pawpetshop.png";
 import IMG14 from "../../assets/wyra.png";
 import IMG15 from "../../assets/rematesuruguay.png";
+import IMG16 from "../../assets/egamingstore.png";
+import { useLang } from '../../i18n/LanguageContext';
 
 const data = [
-  // --- TUS PROYECTOS ESTRELLA (Los que más venden) ---
-  { 
-    id: 12,
-    image: IMG12,
-    titulo: "AI LeadBot & CRM Orchestrator",
-    subtitulo: "Conversational AI & Sales Automations Pipeline",
-    tecnologias: "JavaScript / HTML5 / CSS3 / AI / Webhooks",
-    category: "interactive",
-    github: "https://github.com/leandros1793", 
-    demo: "https://portfolio-leandro-s.vercel.app/ai-leadbot-crm",
-  },
-  { 
-    id: 1,
-    image: IMG1,
-    titulo: "FumarMata.shop (Dueño de Producto)",
-    subtitulo: "E-commerce End-to-End",
-    tecnologias: "Shopify / Liquid / Estrategia de Ventas",
-    category: "ecommerce",
-    github: "https://github.com/leandros1793", 
-    demo: "https://www.fumarmata.shop/",
-  },
-  { 
-    id: 2,
-    image: IMG2,
-    titulo: "Acadevor - Infraestructura",
-    subtitulo: "Diagnóstico y Solución de Error Crítico en VPS",
-    tecnologias: "Linux / MySQL / Optimización Backend",
-    category: "backend",
-    github: "https://github.com/leandros1793",
-    demo: "https://acadevor.com/",
-  },
-  { 
-    id: 3,
-    image: IMG3,
-    titulo: "Impulsa 5 Estrellas",
-    subtitulo: "Sistema de Automatización & SaaS",
-    tecnologias: "React / Next.js / Automatización",
-    category: "backend",
-    github: "https://github.com/leandros1793",
-    demo: "https://impulsa-5-estrellas.vercel.app/",
-  },
-
-  // --- CLIENTES & VERSATILIDAD ---
-  { 
-    id: 4,
-    image: IMG4,
-    titulo: "Hoyo en Uno Golf",
-    subtitulo: "Plataforma Deportiva",
-    tecnologias: "Desarrollo Web / UX Deportivo",
-    category: "interactive",
-    github: "https://github.com/leandros1793",
-    demo: "https://hoyoenuno.golf/",
-  },
-  { 
-    id: 5,
-    image: IMG5,
-    titulo: "Xclusive Travel World",
-    subtitulo: "Sitio Web Corporativo de Turismo",
-    tecnologias: "Diseño Web / Optimización SEO",
-    category: "ecommerce",
-    github: "https://github.com/leandros1793",
-    demo: "https://www.xclusivetravelworld.com/",
-  },
-  { 
-    id: 6,
-    image: IMG6,
-    titulo: "Alma Obrador",
-    subtitulo: "Web Gastronómica & Identidad",
-    tecnologias: "Diseño UI / Frontend",
-    category: "ecommerce",
-    github: "https://github.com/leandros1793",
-    demo: "https://almaobrador.art/",
-  },
-
-  // --- DEMOS & PROPUESTAS WORKANA ---
-  { 
-    id: 7,
-    image: IMG7,
-    titulo: "DataExtract",
-    subtitulo: "Scraping Automatizado Google Maps + Instagram",
-    tecnologias: "JavaScript / Web Scraping / Automatización",
-    category: "interactive",
-    github: "https://github.com/leandros1793",
-    demo: "https://portfolio-leandro-s.vercel.app/dataextract-demo",
-  },
-  { 
-    id: 8,
-    image: IMG8,
-    titulo: "DataView Dashboard",
-    subtitulo: "De Excel a Dashboard Interactivo en Segundos",
-    tecnologias: "JavaScript / Chart.js / Excel Parsing",
-    category: "interactive",
-    github: "https://github.com/leandros1793",
-    demo: "https://portfolio-leandro-s.vercel.app/dataview-excel-dashboard",
-  },
-  { 
-    id: 9,
-    image: IMG9,
-    titulo: "Sonríe Dental",
-    subtitulo: "Landing Page para Clínica Dental",
-    tecnologias: "HTML / CSS / Diseño UI Médico",
-    category: "interactive",
-    github: "https://github.com/leandros1793",
-    demo: "https://portfolio-leandro-s.vercel.app/dental-landing-demo",
-  },
-  { 
-    id: 10,
-    image: IMG10,
-    titulo: "Flow Bar",
-    subtitulo: "Sistema de Pedidos Digitales para Bares",
-    tecnologias: "JavaScript / UX / Tiempo Real",
-    category: "backend",
-    github: "https://github.com/leandros1793",
-    demo: "https://portfolio-leandro-s.vercel.app/flowbar-demo",
-  },
-  { 
-    id: 11,
-    image: IMG11,
-    titulo: "ManteniPro",
-    subtitulo: "Sistema de Gestión de Mantenimiento",
-    tecnologias: "JavaScript / Dashboard / Gestión Operativa",
-    category: "backend",
-    github: "https://github.com/leandros1793",
-    demo: "https://portfolio-leandro-s.vercel.app/mantenipro-demo",
-  },
-  { 
-    id: 13,
-    image: IMG13,
-    titulo: "Paw Pet Shop",
-    subtitulo: "E-commerce de Mascotas",
-    tecnologias: "Shopify / E-commerce",
-    category: "ecommerce",
-    github: "https://github.com/leandros1793", 
-    demo: "https://pawpetshopcol.myshopify.com/",
-  },
-  { 
-    id: 14,
-    image: IMG14,
-    titulo: "Tees Cashflow",
-    subtitulo: "Tienda Online de Ropa",
-    tecnologias: "Shopify / E-commerce",
-    category: "ecommerce",
-    github: "https://github.com/leandros1793", 
-    demo: "https://tees.cashflowmethodology.com/",
-  },
-  { 
+  // --- PROYECTOS PRINCIPALES ---
+  {
     id: 15,
     image: IMG15,
     titulo: "Remates del Uruguay",
-    subtitulo: "Plataforma de Subastas Live",
-    tecnologias: "Web App / Subastas en Vivo",
-    category: "interactive",
-    github: "https://github.com/leandros1793", 
+    subtitulo: "Plataforma de subastas en vivo: pujas en tiempo real, panel del rematador y transmisión por YouTube/Facebook",
+    subtitulo_en: "Live auction platform: real-time bidding, auctioneer dashboard and YouTube/Facebook streaming",
+    tecnologias: "React / Node.js / Socket.io / Supabase / Streaming",
+    category: "backend",
     demo: "https://remates.rematesdeluruguay.com.uy/",
+  },
+  {
+    id: 4,
+    image: IMG4,
+    titulo: "Hoyo en Uno Golf",
+    subtitulo: "De web de academia a SaaS multi-tenant con suscripciones",
+    subtitulo_en: "From a golf academy website to a multi-tenant SaaS with subscriptions",
+    tecnologias: "Supabase / RLS / Mercado Pago / Web App",
+    category: "backend",
+    demo: "https://hoyoenuno.golf/",
+  },
+  {
+    id: 14,
+    image: IMG14,
+    titulo: "WYRA · Tees Cashflow",
+    subtitulo: "Tienda Shopify de ropa con producción bajo demanda (Printful)",
+    subtitulo_en: "Shopify apparel store with print-on-demand (Printful)",
+    tecnologias: "Shopify / Liquid / Printful",
+    category: "ecommerce",
+    demo: "https://tees.cashflowmethodology.com/",
+  },
+  {
+    id: 13,
+    image: IMG13,
+    titulo: "Paw Pet Shop",
+    subtitulo: "Migración de WooCommerce a Shopify para una tienda de mascotas",
+    subtitulo_en: "WooCommerce to Shopify migration for a pet store",
+    tecnologias: "Shopify / WooCommerce / Migración",
+    category: "ecommerce",
+    demo: "https://pawpetshopcol.myshopify.com/",
+  },
+  {
+    id: 16,
+    image: IMG16,
+    titulo: "E Gaming Store",
+    subtitulo: "Tienda de recargas de juegos con panel admin, login con Google y sistema de puntos y recompensas",
+    subtitulo_en: "Game top-up store with admin panel, Google login and a points & rewards system",
+    tecnologias: "Next.js / Supabase / Vercel",
+    category: "backend",
+  },
+  {
+    id: 6,
+    image: IMG6,
+    titulo: "Alma Obrador",
+    subtitulo: "Web para pastelería en España: diseño y desarrollo completo",
+    subtitulo_en: "Website for a pastry shop in Spain: full design and development",
+    tecnologias: "React / Diseño UI",
+    category: "ecommerce",
+    demo: "https://almaobrador.art/",
+  },
+  {
+    id: 1,
+    image: IMG1,
+    titulo: "FumarMata.shop",
+    subtitulo: "E-commerce propio de punta a punta: tienda, producto y ventas",
+    subtitulo_en: "My own e-commerce, end to end: store, product and sales",
+    tecnologias: "Shopify / Liquid / Estrategia de Ventas",
+    category: "ecommerce",
+    demo: "https://www.fumarmata.shop/",
+  },
+  {
+    id: 12,
+    image: IMG12,
+    titulo: "AI LeadBot & CRM",
+    subtitulo: "Demo: bot conversacional con IA que califica leads y los envía al CRM",
+    subtitulo_en: "Demo: AI chatbot that qualifies leads and sends them to a CRM",
+    tecnologias: "JavaScript / IA / Webhooks",
+    category: "interactive",
+    demo: "https://portfolio-leandro-s.vercel.app/ai-leadbot-crm",
+  },
+  {
+    id: 3,
+    image: IMG3,
+    titulo: "Impulsa 5 Estrellas",
+    subtitulo: "Sistema de automatización & SaaS",
+    subtitulo_en: "Automation system & SaaS",
+    tecnologias: "React / Next.js / Automatización",
+    category: "backend",
+    demo: "https://impulsa-5-estrellas.vercel.app/",
+  },
+  {
+    id: 2,
+    image: IMG2,
+    titulo: "Acadevor",
+    subtitulo: "Diagnóstico y solución de errores en el sitio y el servidor",
+    subtitulo_en: "Troubleshooting and fixing site and server errors",
+    tecnologias: "Linux / MySQL / WordPress",
+    category: "backend",
+    demo: "https://acadevor.com/",
+  },
+  {
+    id: 5,
+    image: IMG5,
+    titulo: "Xclusive Travel World",
+    subtitulo: "Sitio web corporativo de turismo",
+    subtitulo_en: "Corporate travel website",
+    tecnologias: "Diseño Web / SEO",
+    category: "ecommerce",
+    demo: "https://www.xclusivetravelworld.com/",
+  },
+
+  // --- DEMOS INTERACTIVAS ---
+  {
+    id: 7,
+    image: IMG7,
+    titulo: "DataExtract",
+    subtitulo: "Demo: scraping automatizado de Google Maps + Instagram",
+    subtitulo_en: "Demo: automated Google Maps + Instagram scraping",
+    tecnologias: "JavaScript / Web Scraping / Automatización",
+    category: "interactive",
+    demo: "https://portfolio-leandro-s.vercel.app/dataextract-demo",
+  },
+  {
+    id: 8,
+    image: IMG8,
+    titulo: "DataView Dashboard",
+    subtitulo: "Demo: de Excel a dashboard interactivo en segundos",
+    subtitulo_en: "Demo: from Excel to an interactive dashboard in seconds",
+    tecnologias: "JavaScript / Chart.js / Excel",
+    category: "interactive",
+    demo: "https://portfolio-leandro-s.vercel.app/dataview-excel-dashboard",
+  },
+  {
+    id: 10,
+    image: IMG10,
+    titulo: "Flow Bar",
+    subtitulo: "Demo: pedidos digitales para bares",
+    subtitulo_en: "Demo: digital ordering for bars",
+    tecnologias: "JavaScript / UX / Tiempo Real",
+    category: "interactive",
+    demo: "https://portfolio-leandro-s.vercel.app/flowbar-demo",
+  },
+  {
+    id: 11,
+    image: IMG11,
+    titulo: "ManteniPro",
+    subtitulo: "Demo: gestión de mantenimiento",
+    subtitulo_en: "Demo: maintenance management",
+    tecnologias: "JavaScript / Dashboard",
+    category: "interactive",
+    demo: "https://portfolio-leandro-s.vercel.app/mantenipro-demo",
+  },
+  {
+    id: 9,
+    image: IMG9,
+    titulo: "Sonríe Dental",
+    subtitulo: "Demo: landing page para clínica dental",
+    subtitulo_en: "Demo: landing page for a dental clinic",
+    tecnologias: "HTML / CSS / Diseño UI",
+    category: "interactive",
+    demo: "https://portfolio-leandro-s.vercel.app/dental-landing-demo",
   },
 ];
 
 
 const Portfolio = () => {
+  const { t } = useLang();
   const [filter, setFilter] = useState("all");
 
   const filteredData = filter === "all" 
@@ -185,8 +195,8 @@ const Portfolio = () => {
 
   return (
     <section id="portfolio">
-      <h5>Portafolio Real</h5>
-      <h2>Casos de Éxito y Proyectos</h2>
+      <h5>{t("Portafolio Real", "Portfolio")}</h5>
+      <h2>{t("Proyectos para Clientes", "Client Projects")}</h2>
 
       {/* Selector de Categorías (Filtros) */}
       <div className="portfolio__filters">
@@ -194,7 +204,7 @@ const Portfolio = () => {
           onClick={() => setFilter("all")} 
           className={`portfolio__filter-btn ${filter === "all" ? "active" : ""}`}
         >
-          Todos
+          {t("Todos", "All")}
         </button>
         <button 
           onClick={() => setFilter("ecommerce")} 
@@ -206,18 +216,18 @@ const Portfolio = () => {
           onClick={() => setFilter("backend")} 
           className={`portfolio__filter-btn ${filter === "backend" ? "active" : ""}`}
         >
-          Sistemas & Backend
+          {t("Sistemas & Web Apps", "Systems & Web Apps")}
         </button>
         <button 
           onClick={() => setFilter("interactive")} 
           className={`portfolio__filter-btn ${filter === "interactive" ? "active" : ""}`}
         >
-          Demos Interactivas
+          {t("Demos Interactivas", "Interactive Demos")}
         </button>
       </div>
 
       <div className="container portfolio__container">
-        {filteredData.map(({ id, image, titulo, subtitulo, tecnologias, github, demo }) => {
+        {filteredData.map(({ id, image, titulo, subtitulo, subtitulo_en, tecnologias, github, demo, category }) => {
           return (
             <article key={id} className="portfolio__item">
               <div className="portfolio__item-image">
@@ -231,7 +241,7 @@ const Portfolio = () => {
 
               <h3>{titulo}</h3>
               <h5 style={{marginBottom: '0.8rem', opacity: '0.9', fontSize: '0.95rem', fontWeight: '500'}}>
-                {subtitulo}
+                {t(subtitulo, subtitulo_en || subtitulo)}
               </h5>
               
               {/* Badges de Tecnologías */}
@@ -244,12 +254,18 @@ const Portfolio = () => {
               </div>
 
               <div className="portfolio__item-cta">
-                <a href={github} className="btn" target="_blank" rel="noreferrer">
-                  Github
-                </a>
-                <a href={demo} className="btn btn-primary" target="_blank" rel="noreferrer">
-                  Visitar Web
-                </a>
+                {github && (
+                  <a href={github} className="btn" target="_blank" rel="noreferrer">
+                    Github
+                  </a>
+                )}
+                {demo ? (
+                  <a href={demo} className="btn btn-primary" target="_blank" rel="noreferrer">
+                    {category === "interactive" ? t("Ver demo", "View demo") : t("Visitar web", "Visit website")}
+                  </a>
+                ) : (
+                  <span className="btn" style={{ opacity: 0.7, cursor: "default" }}>{t("Proyecto privado", "Private project")}</span>
+                )}
               </div>
             </article>
           );
