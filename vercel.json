@@ -6,6 +6,6 @@
     { "source": "/dental-landing-demo", "destination": "/dental-landing-demo.html" },
     { "source": "/dataextract-demo", "destination": "/dataextract-demo.html" },
     { "source": "/dataview-excel-dashboard", "destination": "/dataview-excel-dashboard.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

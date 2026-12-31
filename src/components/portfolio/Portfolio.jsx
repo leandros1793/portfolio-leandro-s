@@ -1,22 +1,22 @@
 import React, { useState } from "react";
 import "./portfolio.css";
 
-import IMG1 from "../../assets/fumarmata.png";     // Captura de fumarmata.shop
-import IMG2 from "../../assets/acadevor.png";      // Captura de acadevor.com
-import IMG3 from "../../assets/impulsa.png";       // Captura de impulsa-5-estrellas
-import IMG4 from "../../assets/hoyoenuno.png";     // Captura de hoyoenuno.golf
-import IMG5 from "../../assets/xclusive.png";      // Captura de xclusivetravelworld.com
-import IMG6 from "../../assets/almaobrador.png";   // Captura de almaobrador.art
-import IMG7 from "../../assets/dataextract.png";
-import IMG8 from "../../assets/dataview.png";
-import IMG9 from "../../assets/dental.png";
-import IMG10 from "../../assets/flowbar.png";
-import IMG11 from "../../assets/mantenipro.png";
-import IMG12 from "../../assets/aileadbot.png";
-import IMG13 from "../../assets/pawpetshop.png";
-import IMG14 from "../../assets/wyra.png";
-import IMG15 from "../../assets/rematesuruguay.png";
-import IMG16 from "../../assets/egamingstore.png";
+import IMG1 from "../../assets/fumarmata.webp";     // Captura de fumarmata.shop
+import IMG2 from "../../assets/acadevor.webp";      // Captura de acadevor.com
+import IMG3 from "../../assets/impulsa.webp";       // Captura de impulsa-5-estrellas
+import IMG4 from "../../assets/hoyoenuno.webp";     // Captura de hoyoenuno.golf
+import IMG5 from "../../assets/xclusive.webp";      // Captura de xclusivetravelworld.com
+import IMG6 from "../../assets/almaobrador.webp";   // Captura de almaobrador.art
+import IMG7 from "../../assets/dataextract.webp";
+import IMG8 from "../../assets/dataview.webp";
+import IMG9 from "../../assets/dental.webp";
+import IMG10 from "../../assets/flowbar.webp";
+import IMG11 from "../../assets/mantenipro.webp";
+import IMG12 from "../../assets/aileadbot.webp";
+import IMG13 from "../../assets/pawpetshop.webp";
+import IMG14 from "../../assets/wyra.webp";
+import IMG15 from "../../assets/rematesuruguay.webp";
+import IMG16 from "../../assets/egamingstore.webp";
 import { useLang } from '../../i18n/LanguageContext';
 
 const data = [

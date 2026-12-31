@@ -6,6 +6,7 @@ import PortfolioPage from './components/portfoliopage/PortfolioPage';
 import Footer from './components/footer/Footer';
 
 import WhatsAppButton from './components/whatsapp/WhatsAppButton';
+import ChatWidget from './components/chat/ChatWidget';
 import { LanguageProvider } from './i18n/LanguageContext';
 
 const App = () => {
@@ -22,6 +23,7 @@ const App = () => {
       
       <Footer />
       <WhatsAppButton />
+      <ChatWidget />
     </Router>
     </LanguageProvider>
   );
