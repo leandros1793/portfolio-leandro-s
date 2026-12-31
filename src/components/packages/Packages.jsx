@@ -119,9 +119,11 @@ const Packages = () => {
               <h3>{p.name[lang]}</h3>
               <p className="package__desc">{p.desc[lang]}</p>
               <div className="package__price">
-                {p.from && <small>{t('desde', 'from')}</small>}
                 {LAUNCH.active && <span className="package__old">USD {p.price}</span>}
-                <span className="package__new">USD {final}</span>
+                <span className="package__new-wrap">
+                  {p.from && <small>{t('desde', 'from')} </small>}
+                  <span className="package__new">USD {final}</span>
+                </span>
               </div>
               <ul className="package__list">
                 {p.features[lang].map((f, i) => (
