@@ -65,6 +65,16 @@ const Navbar = () => {
             {t("Inicio", "Home")}
           </NavLink>
 
+          <NavLink 
+            to="/auditor" 
+            onClick={closeMobileMenu}
+            className={({ isActive }) => 
+              isActive ? "nav-item active-link" : "nav-item"
+            }
+          >
+            {t("Auditor gratis", "Free audit")}
+          </NavLink>
+
           <button
             type="button"
             className="lang-toggle"

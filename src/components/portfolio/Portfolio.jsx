@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./portfolio.css";
+import { Link } from "react-router-dom";
 
 import IMG1 from "../../assets/fumarmata.webp";     // Captura de fumarmata.shop
 import IMG2 from "../../assets/acadevor.webp";      // Captura de acadevor.com
@@ -30,6 +31,7 @@ const data = [
     tecnologias: "React / Node.js / Socket.io / Supabase / Streaming",
     category: "backend",
     demo: "https://remates.rematesdeluruguay.com.uy/",
+    caseStudy: "/casos/remates-del-uruguay",
   },
   {
     id: 4,
@@ -227,7 +229,7 @@ const Portfolio = () => {
       </div>
 
       <div className="container portfolio__container">
-        {filteredData.map(({ id, image, titulo, subtitulo, subtitulo_en, tecnologias, github, demo, category }) => {
+        {filteredData.map(({ id, image, titulo, subtitulo, subtitulo_en, tecnologias, github, demo, category, caseStudy }) => {
           return (
             <article key={id} className="portfolio__item">
               <div className="portfolio__item-image">
@@ -254,6 +256,11 @@ const Portfolio = () => {
               </div>
 
               <div className="portfolio__item-cta">
+                {caseStudy && (
+                  <Link to={caseStudy} className="btn">
+                    {t("Ver caso", "Case study")}
+                  </Link>
+                )}
                 {github && (
                   <a href={github} className="btn" target="_blank" rel="noreferrer">
                     Github
